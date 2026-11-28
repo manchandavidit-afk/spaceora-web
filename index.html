@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,3 +11,2095 @@
   <title>Spaceora | Next Gen Minecraft Host</title>
 
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090711;
+      --panel: #12101d;
+      --panel-light: #191529;
+      --text: #f7f3ff;
+      --muted: #aaa2ba;
+      --line: rgba(220, 201, 255, 0.13);
+      --purple: #a77bff;
+      --purple-light: #c29aff;
+      --pink: #eea5ff;
+      --green: #72e7b8;
+      --max-width: 1160px;
+      --shadow: 0 25px 70px rgba(1, 0, 9, 0.42);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -12%, rgba(128, 72, 211, 0.23), transparent 72%),
+        radial-gradient(ellipse 45% 35% at 100% 40%, rgba(88, 45, 139, 0.1), transparent 72%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::selection {
+      color: #fff;
+      background: rgba(167, 123, 255, 0.5);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--purple-light);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 200;
+      top: 10px;
+      left: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #211737;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(220, 201, 255, 0.08);
+      background: rgba(9, 7, 17, 0.74);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.13rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-tag {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.59rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links > a:not(.button) {
+      color: #c2bbd0;
+      font-size: 0.91rem;
+      transition: color 160ms ease;
+    }
+
+    .nav-links > a:not(.button):hover {
+      color: #fff;
+    }
+
+    .nav-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 18px;
+      color: #fff;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 750;
+      line-height: 1.2;
+      transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, #b38aff, #8251e5);
+      box-shadow: 0 10px 30px rgba(137, 78, 220, 0.24);
+    }
+
+    .button-primary:hover {
+      background: linear-gradient(135deg, #c19dff, #9463f2);
+      box-shadow: 0 14px 34px rgba(137, 78, 220, 0.35);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(194, 154, 255, 0.45);
+      background: rgba(167, 123, 255, 0.09);
+    }
+
+    .button-small {
+      min-height: 40px;
+      padding: 9px 14px;
+      font-size: 0.87rem;
+    }
+
+    .button-full {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 54px;
+    }
+
+    .hero::before {
+      position: absolute;
+      top: -280px;
+      left: -230px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115, 66, 191, 0.18), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      align-items: center;
+      gap: 46px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 26px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      color: #d9c6ff;
+      border: 1px solid rgba(184, 143, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(128, 82, 192, 0.12);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      box-shadow: 0 0 12px rgba(194, 154, 255, 0.85);
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 24px 0 20px;
+      font-size: clamp(3rem, 6.3vw, 5.35rem);
+      font-weight: 850;
+      letter-spacing: -0.075em;
+      line-height: 0.99;
+    }
+
+    .gradient-text {
+      color: var(--purple-light);
+      background: linear-gradient(100deg, #d3b5ff 5%, #a67aff 53%, #eea5ff 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 22px 0 0;
+      color: #9188a2;
+      font-size: 0.84rem;
+    }
+
+    .hero-note-mark {
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    .visual-stage {
+      position: relative;
+      display: grid;
+      min-height: 470px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      z-index: 0;
+      border: 1px solid rgba(203, 171, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-one {
+      width: min(440px, 95%);
+      height: 155px;
+      transform: translate(-50%, -50%) rotate(-27deg);
+    }
+
+    .orbit-two {
+      width: min(365px, 83%);
+      height: 290px;
+      border-color: rgba(203, 171, 255, 0.11);
+      transform: translate(-50%, -50%) rotate(53deg);
+    }
+
+    .planet {
+      position: relative;
+      z-index: 1;
+      width: clamp(220px, 27vw, 294px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid rgba(233, 216, 255, 0.32);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255, 238, 255, 0.9) 0 1%, transparent 8%),
+        radial-gradient(circle at 34% 29%, #c395ff 0%, #995ee1 23%, #5a348d 57%, #21142e 100%);
+      box-shadow:
+        inset -28px -34px 60px rgba(9, 5, 18, 0.6),
+        inset 18px 12px 35px rgba(251, 228, 255, 0.16),
+        0 0 88px rgba(142, 82, 221, 0.3);
+    }
+
+    .planet::before {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 20px,
+          rgba(244, 222, 255, 0.12) 21px 22px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 28px,
+          rgba(244, 222, 255, 0.08) 29px 30px
+        );
+      content: "";
+      mask-image: linear-gradient(145deg, #000 5%, transparent 80%);
+      opacity: 0.65;
+    }
+
+    .planet::after {
+      position: absolute;
+      right: 5%;
+      bottom: -12%;
+      left: 7%;
+      height: 48%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(52, 27, 84, 0.9), rgba(28, 17, 43, 0.25));
+      content: "";
+      transform: rotate(-18deg);
+    }
+
+    .planet-shimmer {
+      position: absolute;
+      top: 18%;
+      left: 16%;
+      width: 35%;
+      height: 17%;
+      border-radius: 50%;
+      background: rgba(246, 228, 255, 0.22);
+      filter: blur(18px);
+      transform: rotate(-30deg);
+    }
+
+    .star {
+      position: absolute;
+      z-index: 2;
+      color: #e3ceff;
+      text-shadow: 0 0 18px rgba(201, 163, 255, 0.8);
+    }
+
+    .star-a {
+      top: 15%;
+      left: 22%;
+      font-size: 1.3rem;
+    }
+
+    .star-b {
+      top: 25%;
+      right: 14%;
+      font-size: 0.9rem;
+    }
+
+    .star-c {
+      right: 21%;
+      bottom: 14%;
+      font-size: 1.15rem;
+    }
+
+    .voxel {
+      position: absolute;
+      z-index: 3;
+      width: 49px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d9baff, #8554cf 58%, #412262);
+      box-shadow: 0 18px 40px rgba(2, 0, 8, 0.45), 0 0 26px rgba(159, 104, 235, 0.25);
+      transform: rotate(36deg);
+    }
+
+    .voxel-a {
+      top: 19%;
+      right: 14%;
+      width: 43px;
+    }
+
+    .voxel-b {
+      bottom: 26%;
+      left: 9%;
+      width: 35px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f2baff, #aa65dd 58%, #4b2c72);
+      transform: rotate(45deg);
+    }
+
+    .preview-card {
+      position: absolute;
+      right: 0;
+      bottom: 29px;
+      z-index: 4;
+      width: min(276px, 69%);
+      padding: 17px;
+      border: 1px solid rgba(227, 207, 255, 0.18);
+      border-radius: 17px;
+      background: rgba(18, 14, 30, 0.86);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: #a89bbd;
+      font-size: 0.65rem;
+      font-weight: 750;
+      letter-spacing: 0.11em;
+    }
+
+    .preview-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #a9e9cd;
+      letter-spacing: 0;
+    }
+
+    .preview-indicator::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+      box-shadow: 0 0 10px rgba(114, 231, 184, 0.7);
+    }
+
+    .preview-card strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .preview-card p {
+      margin: 3px 0 13px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preview-tags span {
+      padding: 5px 8px;
+      color: #d3c3eb;
+      border: 1px solid rgba(213, 189, 255, 0.12);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 98px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: #c7aaff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2,
+    .closing-copy h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.1vw, 3.25rem);
+      font-weight: 820;
+      letter-spacing: -0.06em;
+      line-height: 1.08;
+    }
+
+    .section-heading > p:last-child {
+      max-width: 610px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .quick-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(26, 21, 40, 0.93), rgba(16, 13, 25, 0.9));
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .quick-item {
+      display: flex;
+      min-height: 92px;
+      align-items: center;
+      gap: 13px;
+      padding: 18px 22px;
+    }
+
+    .quick-item + .quick-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .quick-icon {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 39px;
+      place-items: center;
+      color: #d6bbff;
+      border: 1px solid rgba(182, 139, 255, 0.19);
+      border-radius: 12px;
+      background: rgba(153, 97, 224, 0.14);
+      font-size: 1.15rem;
+    }
+
+    .quick-item strong,
+    .quick-item span:last-child {
+      display: block;
+    }
+
+    .quick-item strong {
+      font-size: 0.89rem;
+    }
+
+    .quick-item div > span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .plans-section {
+      padding-top: 118px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: linear-gradient(155deg, rgba(26, 22, 40, 0.95), rgba(16, 13, 25, 0.97));
+      box-shadow: 0 18px 48px rgba(1, 0, 8, 0.18);
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .plan-card:hover {
+      border-color: rgba(192, 154, 255, 0.34);
+      box-shadow: 0 25px 58px rgba(1, 0, 8, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .plan-card.featured {
+      border-color: rgba(185, 140, 255, 0.55);
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(153, 92, 230, 0.2), transparent 80%),
+        linear-gradient(155deg, rgba(31, 24, 49, 0.98), rgba(17, 13, 27, 0.98));
+      box-shadow: 0 25px 65px rgba(77, 38, 127, 0.18);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      padding: 5px 11px;
+      color: #160d23;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dfc3ff, #aa7bff);
+      font-size: 0.69rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .plan-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .plan-symbol {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      color: #d7bdff;
+      border: 1px solid rgba(189, 150, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(160, 101, 226, 0.12);
+      font-size: 1.05rem;
+    }
+
+    .plan-description {
+      min-height: 49px;
+      margin: 13px 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-currency {
+      align-self: flex-start;
+      margin-top: 5px;
+      color: #d9c9f0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .price-amount {
+      font-size: 2.8rem;
+      font-weight: 850;
+      letter-spacing: -0.08em;
+      line-height: 1;
+    }
+
+    .price-period {
+      margin-left: 4px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 13px;
+      margin: 20px 0 25px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d8d2e2;
+      font-size: 0.88rem;
+    }
+
+    .checkmark {
+      display: inline-grid;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      place-items: center;
+      color: #d2b4ff;
+      border-radius: 50%;
+      background: rgba(168, 118, 242, 0.16);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .plan-card .button {
+      margin-top: auto;
+    }
+
+    .plans-note {
+      margin: 23px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .plans-note button {
+      padding: 0;
+      color: #d6baff;
+      border: 0;
+      background: transparent;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .features-section {
+      border-block: 1px solid rgba(220, 201, 255, 0.07);
+      background: linear-gradient(180deg, rgba(17, 13, 27, 0.15), rgba(19, 14, 30, 0.55), rgba(17, 13, 27, 0.15));
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      min-height: 210px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(20, 16, 31, 0.72);
+    }
+
+    .feature-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 22px;
+      place-items: center;
+      color: #dbc3ff;
+      border: 1px solid rgba(185, 142, 255, 0.19);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(161, 107, 232, 0.19), rgba(87, 51, 128, 0.12));
+      font-size: 1.14rem;
+      font-weight: 800;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(18, 15, 28, 0.72);
+    }
+
+    .step-number {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      margin-bottom: 18px;
+      place-items: center;
+      color: #e0caff;
+      border: 1px solid rgba(184, 143, 255, 0.28);
+      border-radius: 11px;
+      background: rgba(148, 91, 219, 0.14);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+
+    .faq-section {
+      padding-top: 70px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .faq-item {
+      align-self: start;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(18, 15, 28, 0.72);
+    }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #f1eaff;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      color: #c5a2ff;
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.75;
+    }
+
+    .closing-section {
+      padding: 30px 0 94px;
+    }
+
+    .closing-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      overflow: hidden;
+      padding: 38px;
+      border: 1px solid rgba(199, 161, 255, 0.25);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse 45% 120% at 100% 50%, rgba(142, 82, 211, 0.29), transparent 80%),
+        linear-gradient(120deg, rgba(32, 24, 49, 0.98), rgba(17, 13, 28, 0.98));
+      box-shadow: var(--shadow);
+    }
+
+    .closing-card::after {
+      position: absolute;
+      top: -90px;
+      right: 16%;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(211, 182, 255, 0.1);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 24px rgba(211, 182, 255, 0.025),
+        0 0 0 48px rgba(211, 182, 255, 0.02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .closing-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+    }
+
+    .closing-copy h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    }
+
+    .closing-copy p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .closing-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(220, 201, 255, 0.08);
+      background: rgba(6, 5, 11, 0.55);
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 102px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+    }
+
+    .footer-copy {
+      color: #91899f;
+      font-size: 0.81rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #b8afc8;
+      font-size: 0.83rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      overflow-y: auto;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 4, 10, 0.78);
+      backdrop-filter: blur(10px);
+    }
+
+    .ticket-dialog {
+      position: relative;
+      width: min(650px, 100%);
+      max-height: min(90vh, 850px);
+      overflow-y: auto;
+      padding: 30px;
+      border: 1px solid rgba(213, 188, 255, 0.2);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(126, 75, 193, 0.16), transparent 85%),
+        #120f1c;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.58);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: #c9bfd7;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 1.2rem;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .dialog-heading {
+      max-width: 520px;
+      padding-right: 34px;
+      margin-bottom: 24px;
+    }
+
+    .dialog-heading h2 {
+      margin: 14px 0 7px;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+    }
+
+    .dialog-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .field {
+      display: grid;
+      align-content: start;
+      gap: 7px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #ddd5e8;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 12px;
+      color: var(--text);
+      border: 1px solid rgba(216, 195, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(7, 6, 13, 0.66);
+      outline: none;
+    }
+
+    .field select {
+      color-scheme: dark;
+    }
+
+    .field textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #756d83;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(192, 154, 255, 0.72);
+      box-shadow: 0 0 0 3px rgba(167, 123, 255, 0.12);
+    }
+
+    .form-submit {
+      margin-top: 17px;
+    }
+
+    .form-submit:disabled {
+      cursor: wait;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    .privacy-note,
+    .ticket-fallback {
+      color: #968da4;
+      font-size: 0.76rem;
+      line-height: 1.6;
+    }
+
+    .privacy-note {
+      margin: 12px 0 0;
+    }
+
+    .ticket-fallback {
+      margin: 8px 0 0;
+    }
+
+    .ticket-fallback a,
+    .form-status a {
+      color: #d8bdff;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-status {
+      margin: 13px 0 0;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .form-status.is-error {
+      color: #ffd8e1;
+      border-color: rgba(255, 126, 158, 0.24);
+      background: rgba(180, 49, 82, 0.12);
+    }
+
+    .success-panel {
+      padding: 25px 10px 10px;
+      text-align: center;
+    }
+
+    .success-mark {
+      display: grid;
+      width: 55px;
+      height: 55px;
+      margin: 0 auto 16px;
+      place-items: center;
+      color: #b6f4d7;
+      border: 1px solid rgba(114, 231, 184, 0.3);
+      border-radius: 18px;
+      background: rgba(76, 175, 130, 0.13);
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .success-panel h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+    }
+
+    .success-panel p {
+      max-width: 430px;
+      margin: 9px auto 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 22px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.9rem, 6.1vw, 4.6rem);
+      }
+
+      .quick-item {
+        padding-inline: 15px;
+      }
+
+      .plan-card {
+        padding: 23px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 5px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgba(17, 13, 27, 0.98);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links > a:not(.button) {
+        padding: 10px 8px;
+      }
+
+      .nav-links .button {
+        margin-top: 5px;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .hero-copy {
+        padding: 10px 0 0;
+      }
+
+      .hero h1 {
+        max-width: 650px;
+        font-size: clamp(3rem, 10vw, 4.5rem);
+      }
+
+      .visual-stage {
+        width: min(540px, 100%);
+        min-height: 405px;
+        margin: 0 auto;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-item + .quick-item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .plans-grid {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+        margin-inline: auto;
+        gap: 20px;
+      }
+
+      .plan-card.featured {
+        transform: none;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .closing-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding-block: 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 30px));
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .plans-section {
+        padding-top: 88px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+      }
+
+      .hero-description {
+        font-size: 0.99rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .hero-actions .button {
+        flex: 1 1 100%;
+      }
+
+      .visual-stage {
+        min-height: 350px;
+      }
+
+      .preview-card {
+        right: 0;
+        bottom: 13px;
+      }
+
+      .voxel-a {
+        right: 8%;
+      }
+
+      .feature-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        min-height: auto;
+      }
+
+      .closing-card {
+        padding: 25px 21px;
+      }
+
+      .closing-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .closing-actions .button {
+        width: 100%;
+      }
+
+      .ticket-dialog {
+        padding: 25px 19px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full {
+        grid-column: auto;
+      }
+
+      .footer-links {
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Spaceora home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="spaceoraGradient" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#e0caff"></stop>
+              <stop offset="1" stop-color="#9360ed"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="url(#spaceoraGradient)" stroke-width="1.5" opacity=".65"></circle>
+          <path d="m20 5 3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4L20 5Z" fill="url(#spaceoraGradient)"></path>
+          <circle cx="20" cy="20" r="3.4" fill="#fff"></circle>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">Spaceora</span>
+          <span class="brand-tag">MINECRAFT HOSTING</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a href="#plans">Plans</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a
+          class="nav-discord"
+          href="https://discord.gg/3dWyyCzeYe"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Discord <span aria-hidden="true">↗</span></a>
+        <button class="button button-primary button-small" type="button" data-open-ticket>
+          Open a ticket
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Next gen Minecraft hosting</span>
+          <h1>A bigger universe for <span class="gradient-text">your world.</span></h1>
+          <p class="hero-description">
+            Build, mod, and explore with hosting plans for your crew—plus straightforward
+            support whenever you need a hand.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#plans">
+              Explore plans <span aria-hidden="true">→</span>
+            </a>
+            <a
+              class="button button-secondary"
+              href="https://discord.gg/3dWyyCzeYe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join our Discord <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            <span class="hero-note-mark" aria-hidden="true">✦</span>
+            Clear plan tiers. Support just a ticket away.
+          </p>
+        </div>
+
+        <div class="visual-stage" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="planet"><span class="planet-shimmer"></span></div>
+          <span class="star star-a">✦</span>
+          <span class="star star-b">✧</span>
+          <span class="star star-c">✦</span>
+          <span class="voxel voxel-a"></span>
+          <span class="voxel voxel-b"></span>
+
+          <div class="preview-card">
+            <div class="preview-top">
+              <span>WORLD SETUP</span>
+              <span class="preview-indicator">READY TO PLAN</span>
+            </div>
+            <strong>Your next adventure</strong>
+            <p>Pick a plan and tell us what you want to build.</p>
+            <div class="preview-tags">
+              <span>VANILLA</span>
+              <span>MODDED</span>
+              <span>PLUGINS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container quick-wrap" aria-label="Spaceora highlights">
+      <div class="quick-grid">
+        <div class="quick-item">
+          <span class="quick-icon" aria-hidden="true">◈</span>
+          <div>
+            <strong>Simple plan tiers</strong>
+            <span>Compare RAM and storage at a glance</span>
+          </div>
+        </div>
+        <div class="quick-item">
+          <span class="quick-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Made for your playstyle</strong>
+            <span>Plan a vanilla, modded, or plugin world</span>
+          </div>
+        </div>
+        <div class="quick-item">
+          <span class="quick-icon" aria-hidden="true">↗</span>
+          <div>
+            <strong>Support when you need it</strong>
+            <span>Send a request through the ticket form</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section plans-section" id="plans">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Find your starting point</p>
+          <h2>Simple plans. Big possibilities.</h2>
+          <p>
+            Choose a plan for your crew and the kind of world you want to create.
+            Select any plan to send us an inquiry.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div class="plan-topline">
+              <h3 class="plan-name">Comet</h3>
+              <span class="plan-symbol" aria-hidden="true">☄</span>
+            </div>
+            <p class="plan-description">A cozy home for a small group and a fresh survival world.</p>
+            <div class="price" aria-label="5 dollars and 99 cents per month">
+              <span class="price-currency">$</span>
+              <span class="price-amount">5.99</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <ul class="spec-list">
+              <li><span class="checkmark" aria-hidden="true">✓</span> 2 GB RAM</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 1 vCPU thread</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 20 GB NVMe storage</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 2 scheduled backups</li>
+            </ul>
+            <button class="button button-secondary button-full" type="button" data-open-ticket data-plan="Comet">
+              Request Comet <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="plan-badge">Crew favorite</span>
+            <div class="plan-topline">
+              <h3 class="plan-name">Nebula</h3>
+              <span class="plan-symbol" aria-hidden="true">✧</span>
+            </div>
+            <p class="plan-description">Extra room for plugins, bigger builds, and a growing crew.</p>
+            <div class="price" aria-label="10 dollars and 99 cents per month">
+              <span class="price-currency">$</span>
+              <span class="price-amount">10.99</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <ul class="spec-list">
+              <li><span class="checkmark" aria-hidden="true">✓</span> 4 GB RAM</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 2 vCPU threads</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 40 GB NVMe storage</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 4 scheduled backups</li>
+            </ul>
+            <button class="button button-primary button-full" type="button" data-open-ticket data-plan="Nebula">
+              Request Nebula <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-topline">
+              <h3 class="plan-name">Galaxy</h3>
+              <span class="plan-symbol" aria-hidden="true">✦</span>
+            </div>
+            <p class="plan-description">More headroom for larger worlds and heavier modpacks.</p>
+            <div class="price" aria-label="19 dollars and 99 cents per month">
+              <span class="price-currency">$</span>
+              <span class="price-amount">19.99</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <ul class="spec-list">
+              <li><span class="checkmark" aria-hidden="true">✓</span> 8 GB RAM</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 4 vCPU threads</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 80 GB NVMe storage</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 8 scheduled backups</li>
+            </ul>
+            <button class="button button-secondary button-full" type="button" data-open-ticket data-plan="Galaxy">
+              Request Galaxy <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="plans-note">
+          Looking for a different setup?
+          <button type="button" data-open-ticket>Talk to us</button>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Built around your world</p>
+          <h2>Everything starts with a good plan.</h2>
+          <p>
+            Get the details in place, choose the setup that fits, and bring your crew along
+            for the next adventure.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">◈</span>
+            <h3>Room to build</h3>
+            <p>Compare server memory and storage across plans before you choose.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✧</span>
+            <h3>Your kind of Minecraft</h3>
+            <p>Tell us whether you’re planning a vanilla, modded, or plugin-based world.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">↗</span>
+            <h3>Help by ticket</h3>
+            <p>Send a question or plan request through the support form on this page.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✦</span>
+            <h3>Find your community</h3>
+            <p>Join the Spaceora Discord to connect with the community and find support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Your next steps</p>
+          <h2>From idea to world.</h2>
+          <p>Tell us what you’re building and we’ll have the details to get the conversation started.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose a plan</h3>
+            <p>Pick a starting tier, or ask us about a setup that better fits your world.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Send a ticket</h3>
+            <p>Share your plan, Minecraft version, and a few details about what you need.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Plan your adventure</h3>
+            <p>We’ll have the information needed to discuss your hosting request with you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Good to know</p>
+          <h2>Questions, answered.</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do I request a plan?</summary>
+            <p>Select a plan and send a ticket request. You can also use the ticket button to ask about a custom setup.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where does my ticket go?</summary>
+            <p>
+              When a Discord webhook is configured, your request is sent to the Spaceora support
+              channel. If the form is not connected, it will direct you to our Discord instead.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I ask about a modded or plugin server?</summary>
+            <p>Yes. Choose a plan and mention your Minecraft version and setup in the ticket form.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I find Spaceora on Discord?</summary>
+            <p>
+              Join the community at
+              <a href="https://discord.gg/3dWyyCzeYe" target="_blank" rel="noopener noreferrer">discord.gg/3dWyyCzeYe</a>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container">
+        <div class="closing-card">
+          <div class="closing-copy">
+            <p class="section-kicker">Ready when you are</p>
+            <h2>Let’s make room for your next world.</h2>
+            <p>Have a question or know which plan you want? Send us a ticket or join the Discord.</p>
+          </div>
+          <div class="closing-actions">
+            <button class="button button-primary" type="button" data-open-ticket>Open a ticket</button>
+            <a
+              class="button button-secondary"
+              href="https://discord.gg/3dWyyCzeYe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Join Discord <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © <span id="currentYear"></span> Spaceora. Made for your next Minecraft world.
+      </div>
+      <div class="footer-links">
+        <a href="#plans">Plans</a>
+        <button class="plans-note" type="button" data-open-ticket>Support ticket</button>
+        <a href="https://discord.gg/3dWyyCzeYe" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="ticketModal" hidden>
+    <section
+      class="ticket-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ticketTitle"
+      aria-describedby="ticketDescription"
+      tabindex="-1"
+    >
+      <button class="modal-close" id="closeTicket" type="button" aria-label="Close ticket form">×</button>
+
+      <div class="dialog-heading">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Spaceora support</span>
+        <h2 id="ticketTitle">Open a ticket</h2>
+        <p id="ticketDescription">
+          Tell us what you need and we’ll send your request to the support channel.
+        </p>
+      </div>
+
+      <form id="ticketForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="ticketName">Your name</label>
+            <input id="ticketName" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label for="ticketEmail">Email address</label>
+            <input id="ticketEmail" name="email" type="email" autocomplete="email" maxlength="120" required>
+          </div>
+
+          <div class="field">
+            <label for="ticketCategory">What can we help with?</label>
+            <select id="ticketCategory" name="category" required>
+              <option value="Technical support">Technical support</option>
+              <option value="Sales &amp; plan advice">Sales &amp; plan advice</option>
+              <option value="Billing">Billing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ticketPlan">Plan</label>
+            <select id="ticketPlan" name="plan">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Comet">Comet</option>
+              <option value="Nebula">Nebula</option>
+              <option value="Galaxy">Galaxy</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="minecraftVersion">Minecraft version <span style="color: var(--muted); font-weight: 500;">(optional)</span></label>
+            <input id="minecraftVersion" name="minecraftVersion" type="text" maxlength="40" placeholder="For example, 1.21">
+          </div>
+
+          <div class="field field-full">
+            <label for="ticketMessage">How can we help?</label>
+            <textarea
+              id="ticketMessage"
+              name="message"
+              minlength="10"
+              maxlength="1500"
+              placeholder="Tell us a little about your server or question..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="ticketWebsite">Leave this field empty</label>
+          <input id="ticketWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="button button-primary button-full form-submit" type="submit">
+          Send ticket request <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="privacy-note">
+          Your name, email, and message may be visible to staff with access to the configured
+          Discord channel. Never send passwords or payment details.
+        </p>
+        <p class="ticket-fallback">
+          Prefer Discord?
+          <a href="https://discord.gg/3dWyyCzeYe" target="_blank" rel="noopener noreferrer">Join Spaceora</a>.
+        </p>
+        <p class="form-status" id="ticketStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <div class="success-panel" id="ticketSuccess" role="status" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h3>Request sent</h3>
+        <p>Your request was delivered to the support channel. Join our Discord if you need to add anything.</p>
+        <a class="button button-secondary" href="https://discord.gg/3dWyyCzeYe" target="_blank" rel="noopener noreferrer">
+          Open Spaceora Discord <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const discordInvite = "https://discord.gg/3dWyyCzeYe";
+      const modal = document.getElementById("ticketModal");
+      const ticketForm = document.getElementById("ticketForm");
+      const ticketStatus = document.getElementById("ticketStatus");
+      const ticketSuccess = document.getElementById("ticketSuccess");
+      const planSelect = document.getElementById("ticketPlan");
+      const closeTicketButton = document.getElementById("closeTicket");
+      const navToggle = document.getElementById("navToggle");
+      const primaryNav = document.getElementById("primaryNav");
+      let lastFocusedElement = null;
+
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      function resetTicketForm() {
+        ticketForm.reset();
+        ticketForm.hidden = false;
+        ticketSuccess.hidden = true;
+        ticketStatus.hidden = true;
+        ticketStatus.textContent = "";
+        ticketStatus.className = "form-status";
+      }
+
+      function openTicket(trigger) {
+        lastFocusedElement = trigger || document.activeElement;
+        resetTicketForm();
+
+        if (trigger && trigger.dataset.plan) {
+          planSelect.value = trigger.dataset.plan;
+        }
+
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+        document.getElementById("ticketName").focus();
+      }
+
+      function closeTicket() {
+        modal.hidden = true;
+        document.body.classList.remove("modal-open");
+        resetTicketForm();
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-open-ticket]").forEach((button) => {
+        button.addEventListener("click", () => openTicket(button));
+      });
+
+      closeTicketButton.addEventListener("click", closeTicket);
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeTicket();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!modal.hidden && event.key === "Escape") {
+          closeTicket();
+        }
+      });
+
+      modal.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab") return;
+
+        const focusable = Array.from(
+          modal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
+          )
+        ).filter((element) => !element.closest("[hidden]") && element.offsetParent !== null);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.setAttribute("aria-expanded", String(!isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+        primaryNav.classList.toggle("open", !isOpen);
+      });
+
+      function closeMenu() {
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation menu");
+        primaryNav.classList.remove("open");
+      }
+
+      primaryNav.querySelectorAll("a, button").forEach((item) => {
+        item.addEventListener("click", closeMenu);
+      });
+
+      function showStatus(message, includeDiscordLink = false) {
+        ticketStatus.textContent = message;
+        ticketStatus.className = "form-status is-error";
+        ticketStatus.hidden = false;
+
+        if (includeDiscordLink) {
+          ticketStatus.append(document.createTextNode(" "));
+          const link = document.createElement("a");
+          link.href = discordInvite;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Join Spaceora on Discord";
+          ticketStatus.append(link);
+          ticketStatus.append(document.createTextNode("."));
+        }
+      }
+
+      ticketForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!ticketForm.reportValidity()) return;
+
+        const submitButton = ticketForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.innerHTML;
+        const formData = Object.fromEntries(new FormData(ticketForm).entries());
+
+        ticketStatus.hidden = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending request...";
+
+        try {
+          const response = await fetch("/api/tickets", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            if (response.status === 503 || response.status === 404) {
+              showStatus(
+                "Ticket delivery is not connected on this deployment yet. You can contact us on Discord instead:",
+                true
+              );
+            } else {
+              showStatus(result.error || "We couldn't send your request. Please try again or use Discord.", true);
+            }
+            return;
+          }
+
+          ticketForm.hidden = true;
+          ticketSuccess.hidden = false;
+        } catch (_error) {
+          showStatus(
+            "We couldn't reach the ticket service. Please contact us on Discord instead:",
+            true
+          );
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonText;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
