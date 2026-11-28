@@ -1,26 +1,17 @@
-
 {
-  "name": "spaceora-cloud",
+  "name": "spaceora-minecraft-host",
   "version": "1.0.0",
-  "description": "SPACEORA CLOUD - Premium Minecraft Server Hosting Website",
+  "private": true,
+  "description": "Spaceora Minecraft hosting website and Discord ticket request server",
   "main": "middleware.js",
   "scripts": {
     "start": "node middleware.js",
-    "dev": "node middleware.js"
-  },
-  "keywords": [
-    "spaceora",
-    "minecraft",
-    "hosting",
-    "game-server",
-    "cloud"
-  ],
-  "author": "SPACEORA CLOUD",
-  "license": "MIT",
-  "dependencies": {
-    "express": "^4.21.2"
+    "dev": "node --watch middleware.js"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
   }
 }
